@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muthu | Project Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-accent: #111831;
+      --card: rgba(255, 255, 255, 0.05);
+      --card-hover: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f3f6ff;
+      --muted: #9aa7c7;
+      --primary: #6c8cff;
+      --primary-2: #8b5cf6;
+      --success: #34d399;
+      --warn: #fbbf24;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(108, 140, 255, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 10%, rgba(139, 92, 246, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(52, 211, 153, 0.10), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(108, 140, 255, 0.14);
+      border: 1px solid rgba(108, 140, 255, 0.3);
+      color: #c7d4ff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      background: linear-gradient(120deg, #ffffff 0%, #c7d4ff 50%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      max-width: 640px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .header-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      border: 1px solid transparent;
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--card-hover);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: rgba(108, 140, 255, 0.2);
+      border-color: rgba(108, 140, 255, 0.55);
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--card-hover);
+      border-color: rgba(108, 140, 255, 0.45);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      color: #fff;
+    }
+
+    .icon-vehicle { background: linear-gradient(135deg, #3b82f6, #06b6d4); }
+    .icon-cms     { background: linear-gradient(135deg, #ef4444, #f97316); }
+    .icon-music   { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+    .icon-blood   { background: linear-gradient(135deg, #e11d48, #be123c); }
+    .icon-traffic { background: linear-gradient(135deg, #10b981, #14b8a6); }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--success);
+    }
+
+    .status.warn {
+      border-color: rgba(251, 191, 36, 0.35);
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--warn);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .card h2 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #cbd5f5;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .card-actions .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      margin-top: 56px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+
+    footer a {
+      color: #c7d4ff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="badge">
+        <i class="fa-brands fa-github"></i>
+        @muthufrnds56-art
+      </div>
+      <h1>Muthu's Live Projects Hub</h1>
+      <p class="subtitle">
+        A single place to launch all of my deployed web applications across GitHub Pages, Railway, and Streamlit Cloud.
+      </p>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="#projects">
+          <i class="fa-solid fa-rocket"></i> Browse Projects
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/muthufrnds56-art" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-github"></i> GitHub Profile
+        </a>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Portfolio summary">
+      <div class="stat">
+        <div class="stat-value">5</div>
+        <div class="stat-label">Combined Projects</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">4</div>
+        <div class="stat-label">Public Live Apps</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">3</div>
+        <div class="stat-label">Cloud Platforms</div>
+      </div>
+    </section>
+
+    <div class="filters" role="tablist" aria-label="Filter projects">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="management">Management</button>
+      <button class="filter-btn" data-filter="media">Media</button>
+      <button class="filter-btn" data-filter="health">Healthcare</button>
+      <button class="filter-btn" data-filter="data">Traffic / Data</button>
+    </div>
+
+    <section id="projects" class="grid">
+      <article class="card" data-category="management">
+        <div class="card-top">
+          <div class="icon-box icon-cms">
+            <i class="fa-solid fa-file-shield"></i>
+          </div>
+          <span class="status"><span class="status-dot"></span> Live</span>
+        </div>
+        <h2>Complaint Management System (CMS)</h2>
+        <p>Full-stack Flask and MongoDB platform where users sign up, submit and track complaints with receipts, and admins resolve them from a dashboard.</p>
+        <div class="tags">
+          <span class="tag">Flask</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">Railway</span>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://cms-app-production-db9e2c9b.up.railway.app" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Live App
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/muthufrnds56-art/cms" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-github"></i> Repo
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-category="management">
+        <div class="card-top">
+          <div class="icon-box icon-vehicle">
+            <i class="fa-solid fa-car-side"></i>
+          </div>
+          <span class="status"><span class="status-dot"></span> Live</span>
+        </div>
+        <h2>Vehicle Rental Management System</h2>
+        <p>Web interface for browsing vehicles, managing rental bookings, and streamlining rental workflows right in the browser.</p>
+        <div class="tags">
+          <span class="tag">Web App</span>
+          <span class="tag">GitHub Pages</span>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://muthufrnds56-art.github.io/vehical/" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Live App
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/muthufrnds56-art/vehical" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-github"></i> Repo
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-category="media">
+        <div class="card-top">
+          <div class="icon-box icon-music">
+            <i class="fa-solid fa-music"></i>
+          </div>
+          <span class="status"><span class="status-dot"></span> Live</span>
+        </div>
+        <h2>AudioVault</h2>
+        <p>Interactive music web application deployed on GitHub Pages for browsing and playing audio cleanly on desktop and mobile.</p>
+        <div class="tags">
+          <span class="tag">Music App</span>
+          <span class="tag">GitHub Pages</span>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://muthufrnds56-art.github.io/music/" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Live App
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/muthufrnds56-art/music" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-github"></i> Repo
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-category="health">
+        <div class="card-top">
+          <div class="icon-box icon-blood">
+            <i class="fa-solid fa-heart-pulse"></i>
+          </div>
+          <span class="status"><span class="status-dot"></span> Live</span>
+        </div>
+        <h2>LifeLink | Blood &amp; Organ Donation</h2>
+        <p>Blood and organ donation network designed to connect donors and recipients quickly through a clear, accessible web portal.</p>
+        <div class="tags">
+          <span class="tag">Healthcare</span>
+          <span class="tag">GitHub Pages</span>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://muthufrnds56-art.github.io/blood-donation/" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Live App
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/muthufrnds56-art/blood-donation" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-github"></i> Repo
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-category="data">
+        <div class="card-top">
+          <div class="icon-box icon-traffic">
+            <i class="fa-solid fa-traffic-light"></i>
+          </div>
+          <span class="status warn"><span class="status-dot"></span> Streamlit</span>
+        </div>
+        <h2>Traffic App</h2>
+        <p>Python Streamlit application hosted on Streamlit Community Cloud. Note: if prompted to sign in, make the app public in Streamlit Cloud settings.</p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Streamlit</span>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://traffic-maingit-muthu.streamlit.app/" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Open App
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/muthufrnds56-art" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-github"></i> GitHub
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      Built and maintained by <a href="https://github.com/muthufrnds56-art" target="_blank" rel="noopener noreferrer">@muthufrnds56-art</a>
+    </footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
