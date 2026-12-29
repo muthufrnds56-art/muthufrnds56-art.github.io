@@ -7,4 +7,4 @@ Combined portfolio page linking all deployed projects:
 - **Vehicle Rental Management System:** https://muthufrnds56-art.github.io/vehical/
 - **AudioVault (Music):** https://muthufrnds56-art.github.io/music/
 - **LifeLink | Blood & Organ Donation Network:** https://muthufrnds56-art.github.io/blood-donation/
-- **Traffic App (Streamlit):** https://traffic-maingit-muthu.streamlit.app/
+- **Real-Time Traffic Management System:** https://muthufrnds56-art.github.io/Traffic-main/
