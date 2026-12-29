@@ -284,14 +284,16 @@
 
     .card-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 10px;
     }
 
     .card-actions .btn {
-      flex: 1;
+      flex: 1 1 auto;
       justify-content: center;
       padding: 9px 12px;
       font-size: 0.86rem;
+      white-space: nowrap;
     }
 
     .hidden {
@@ -396,15 +398,19 @@
           <span class="status"><span class="status-dot"></span> Live</span>
         </div>
         <h2>Complaint Management System (CMS)</h2>
-        <p>Complaint portal where users sign up, submit and track complaints with receipts, and admins resolve them from a dashboard — live on GitHub Pages (Flask + MongoDB backend also included in repo).</p>
+        <p>Full-stack Flask &amp; MongoDB complaint portal where users sign up, submit and track complaints with receipts, and admins resolve them from a dashboard — live on Railway with a browser edition on GitHub Pages.</p>
         <div class="tags">
           <span class="tag">Flask</span>
           <span class="tag">MongoDB</span>
+          <span class="tag">Railway</span>
           <span class="tag">GitHub Pages</span>
         </div>
         <div class="card-actions">
-          <a class="btn btn-primary" href="https://muthufrnds56-art.github.io/cms/" target="_blank" rel="noopener noreferrer">
-            <i class="fa-solid fa-arrow-up-right-from-square"></i> Live App
+          <a class="btn btn-primary" href="https://cms-app-production-db9e2c9b.up.railway.app" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Railway Live
+          </a>
+          <a class="btn btn-secondary" href="https://muthufrnds56-art.github.io/cms/" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-globe"></i> Web App
           </a>
           <a class="btn btn-secondary" href="https://github.com/muthufrnds56-art/cms" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-github"></i> Repo
