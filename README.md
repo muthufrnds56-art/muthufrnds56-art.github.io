@@ -2,6 +2,7 @@
 
 Combined portfolio page linking all deployed projects:
 
+- **FOCUS — AI Personal Management:** https://focus-ai-production-ff4fc1c9.up.railway.app
 - **Complaint Management System (CMS):** https://cms-app-production-db9e2c9b.up.railway.app
 - **Vehicle Rental Management System:** https://muthufrnds56-art.github.io/vehical/
 - **AudioVault (Music):** https://muthufrnds56-art.github.io/music/
